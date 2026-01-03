@@ -1,3 +1,4 @@
+import PotionGrid from "@/components/potion/PotionGrid";
 import {
   Card,
   CardContent,
@@ -5,7 +6,6 @@ import {
   CardHeader,
 } from "@/components/ui/card";
 import { fetchPotions } from "@/lib/github";
-import { PotionType } from "@/types/github";
 
 export default async function Home() {
   const potions = await fetchPotions();
@@ -19,25 +19,8 @@ export default async function Home() {
           Discover magical potions brewed from the powers of popular open-source
           tools
         </p>
-        {potions.map(
-          (
-            { full_name, name, topics, description }: PotionType,
-            index: number
-          ) => (
-            <Card key={`${full_name}-${index}`}>
-              <CardHeader>{name}</CardHeader>
-              <CardContent>{description}</CardContent>
-              <CardFooter>
-                <div className="flex items-center gap-2">
-                  {topics.map((topic, index) => (
-                    <span key={index}>{topic}</span>
-                  ))}
-                </div>
-              </CardFooter>
-            </Card>
-          )
-        )}
       </div>
+        <PotionGrid potions={potions} />
     </main>
   );
 }

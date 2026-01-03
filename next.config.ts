@@ -6,6 +6,14 @@ const nextConfig: NextConfig = {
     fetches: {
       fullUrl: true
     }
+  },
+  images:{
+    remotePatterns:[
+      {
+        protocol:'https',
+        hostname:'avatars.githubusercontent.com'
+      }
+    ]
   }
 };
 
