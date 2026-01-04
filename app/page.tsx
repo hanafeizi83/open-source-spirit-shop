@@ -1,14 +1,17 @@
+import PotionFilters from "@/components/potion/PotionFilters";
 import PotionGrid from "@/components/potion/PotionGrid";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-} from "@/components/ui/card";
 import { fetchPotions } from "@/lib/github";
-
-export default async function Home() {
+import { PotionType } from "@/types/github";
+interface HomeType {
+  searchParams: Promise<{ type: string }>;
+}
+export default async function Home({ searchParams }: HomeType) {
   const potions = await fetchPotions();
+  const { type } = await searchParams;
+
+  const filteredPotion = type
+    ? potions.filter((potion: PotionType) => potion.magicalType === type)
+    : potions;
   return (
     <main className="container mx-auto px-4 py-8">
       <div className="max-w-3xl mx-auto text-center mb-12">
@@ -20,7 +23,12 @@ export default async function Home() {
           tools
         </p>
       </div>
-        <PotionGrid potions={potions} />
+      <div className="flex justify-center">
+        <PotionFilters />
+      </div>
+      <div className="mt-8">
+        <PotionGrid potions={filteredPotion} />
+      </div>
     </main>
   );
 }

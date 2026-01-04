@@ -1,21 +1,22 @@
 import { FlameIcon, SnowflakeIcon, SparklesIcon, ZapIcon } from "lucide-react";
+
 export const MAGICAL_TYPE = [
   {
     id: "fire",
     value: "🔥",
-    label: "Fire_type",
+    label: "Fire-type",
     icon: <FlameIcon className="text-element-fire" />,
   },
   {
     id: "ice",
     value: "🧊",
-    label: "Ice_type",
+    label: "Ice-type",
     icon: <SnowflakeIcon className="text-element-ice" />,
   },
   {
     id: "electric",
     value: "⚡",
-    label: "Electric_type",
+    label: "Electric-type",
     icon: <ZapIcon className="text-element-electric" />,
   },
   {
