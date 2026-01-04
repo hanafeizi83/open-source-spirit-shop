@@ -1,4 +1,4 @@
-import { GithubRepo } from "@/types/github";
+import { GithubRepo, MagicalType } from "@/types/github";
 import { MAGICAL_TYPE } from "@/utils/constans";
 
 const GITHUB_API_URL = "https://api.github.com";
@@ -16,7 +16,7 @@ const TransformRepoToPotion = (repo: GithubRepo, index: number) => {
         ...repo,
         topics: repo.topics.slice(0, 3),
         potionEffect: POTION_EFFECTS[index % POTION_EFFECTS.length],
-        magicalType: MAGICAL_TYPE[index % MAGICAL_TYPE.length].id
+        magicalType: MAGICAL_TYPE[index % MAGICAL_TYPE.length].id as MagicalType
 
     }
 }
@@ -65,6 +65,28 @@ export async function fetchPotion(owner: string, repo: string) {
         return TransformRepoToPotion(data, 0)
     } catch (error) {
         console.error("Failed to fetch potions", (error as Error).message);
-        return [];
+        return null;
+    }
+}
+
+export async function fetchRandomTrendingPotion() {
+    const url = `${GITHUB_API_URL}/search/repositories?q=topic:javascript+stars:>7000&sort=stars&order=desc`;
+
+    const githubToken = process.env.GITHUB_TOKEN;
+
+    const headers = {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${githubToken}`,
+    };
+
+    try {
+        const response = await fetch(url, { headers, cache: "no-store" });
+
+        const data = await response.json();
+        const randomIndex = Math.floor(Math.random() * data.items.length);
+        return TransformRepoToPotion(data.items[randomIndex], randomIndex)
+    } catch (error) {
+        console.error("Failed to fetch potions", (error as Error).message);
+        return null;
     }
 }

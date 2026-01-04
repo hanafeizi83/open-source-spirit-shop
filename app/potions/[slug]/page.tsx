@@ -29,6 +29,10 @@ const PotionPage = async ({
     notFound();
   }
 
+  if (!potion) {
+    notFound();
+  }
+
   return <PotionInfo potion={potion} />;
 };
 
