@@ -1,3 +1,4 @@
+import PotionInfo from "@/components/potion/PotionInfo";
 import { fetchPotion } from "@/lib/github";
 import { notFound } from "next/navigation";
 
@@ -28,7 +29,7 @@ const PotionPage = async ({
     notFound();
   }
 
-  return <div>My post :{JSON.stringify(potion)}</div>;
+  return <PotionInfo potion={potion} />;
 };
 
 export default PotionPage;
